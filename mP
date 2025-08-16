@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO -->
+  <title>Imię Nazwisko — Senior Software Engineer | Portfolio</title>
+  <meta name="description" content="Senior Software Engineer. Bezpieczne i skalowalne aplikacje webowe. TypeScript/Node.js, Python, React, chmura i DevSecOps." />
+  <link rel="canonical" href="https://twojadomena.pl/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Imię Nazwisko — Senior Software Engineer" />
+  <meta property="og:description" content="Projekty end-to-end, wysoka jakość kodu, bezpieczeństwo i skalowalność." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://twojadomena.pl/" />
+  <meta property="og:image" content="https://twojadomena.pl/og-image.jpg" />
+
+  <!-- Security (ustaw także nagłówki na serwerze) -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 base-uri 'self';
+                 object-src 'none';
+                 frame-ancestors 'none';
+                 img-src 'self' data:;
+                 style-src 'self';
+                 font-src 'self';
+                 connect-src 'self';
+                 form-action 'self' https://formspree.io;
+                 script-src 'self' 'nonce-p9X4K0';
+                 upgrade-insecure-requests">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico">
+
+  <style>
+    /* ==== DESIGN SYSTEM ==== */
+    :root{
+      /* Brand gradient */
+      --brand-1:#5b8cff;  /* azure blue */
+      --brand-2:#7a5cff;  /* violet */
+      --brand-3:#27e1bd;  /* teal */
+      --brand-ink:#0c1222;
+
+      /* Surfaces */
+      --bg:#070b16;
+      --surface:#0f172a;
+      --card:#121b36;
+      --muted:#9aa3b2;
+      --text:#edf2ff;
+      --ring:#2a3b78;
+      --success:#22c55e;
+      --warning:#f59e0b;
+
+      --radius:20px;
+      --shadow-lg:0 18px 60px rgba(0,0,0,.35);
+      --maxw:1120px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f9ff; --surface:#ffffff; --card:#ffffff; --text:#0c1222; --muted:#4b5565; --ring:#dbe4ff;
+        --shadow-lg:0 16px 50px rgba(2,6,23,.08);
+      }
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1100px 500px at 15% -10%, rgba(123,92,255,.18), transparent),
+        radial-gradient(900px 480px at 85% 0%, rgba(39,225,189,.14), transparent),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Utility */
+    .container{ max-width:var(--maxw); margin:0 auto; padding:24px }
+    .card{ background:var(--card); border:1px solid var(--ring); border-radius:var(--radius); box-shadow:var(--shadow-lg); }
+    .glass{ background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); backdrop-filter: saturate(140%) blur(10px) }
+    a{ color:var(--brand-1); text-decoration:none }
+    a:hover{ text-decoration:underline }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 18px; border-radius:14px; border:1px solid var(--ring);
+      background:
+        linear-gradient(180deg, rgba(91,140,255,.22), rgba(91,140,255,.12));
+      font-weight:700; letter-spacing:.2px; cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow:0 6px 18px rgba(91,140,255,.25);
+    }
+    .btn:hover{ transform:translateY(-1px); box-shadow:0 10px 26px rgba(91,140,255,.35) }
+    .btn.alt{
+      background:linear-gradient(180deg, rgba(39,225,189,.22), rgba(39,225,189,.12));
+      box-shadow:0 6px 18px rgba(39,225,189,.25);
+    }
+    .badge{ display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--ring); font-size:13px; margin:4px 6px 0 0 }
+    .title-gradient{
+      background: linear-gradient(92deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 12px;
+      background:linear-gradient(135deg, rgba(123,92,255,.18), rgba(39,225,189,.18));
+      border:1px solid var(--ring);
+    }
+    .grid{ display:grid; gap:20px }
+    .grid-12{ grid-template-columns: repeat(12, 1fr) }
+    .two-col{ display:grid; grid-template-columns:1fr; gap:20px }
+    @media (min-width:900px){ .two-col{ grid-template-columns:1fr 1fr } }
+
+    /* Header / Nav */
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0 }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.3px }
+    .brand svg{ filter: drop-shadow(0 6px 20px rgba(123,92,255,.35)) }
+    .nav a{ padding:8px 12px; border-radius:10px }
+    .nav a[aria-current="page"]{ background:rgba(123,92,255,.14) }
+
+    /* Hero */
+    .hero{ display:grid; gap:24px; grid-template-columns:1fr; padding:32px 0 10px }
+    .hero .title{ font-size: clamp(30px, 5.5vw, 54px); line-height:1.08; margin:0 }
+    .subtitle{ color:var(--muted); margin:8px 0 16px; font-size: clamp(14px, 2vw, 18px) }
+    @media (min-width:960px){ .hero{ grid-template-columns:1.25fr .75fr; align-items:center } }
+
+    /* Sections */
+    .section{ margin:30px 0 }
+    .section h2{ margin:0 0 14px; font-size: clamp(22px, 3.5vw, 30px) }
+    .kpi{ display:flex; gap:14px; flex-wrap:wrap }
+    .kpi .item{ flex:1 1 180px; padding:16px; border-radius:14px; border:1px dashed var(--ring); background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)) }
+    .list{ display:grid; gap:10px; margin:0; padding-left:18px }
+
+    /* Project cards with colorful top border */
+    .project{ position:relative; }
+    .project::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:4px; border-top-left-radius:var(--radius); border-top-right-radius:var(--radius);
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+    }
+
+    /* Form */
+    form{ display:grid; gap:12px }
+    label{ font-weight:700 }
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--ring);
+      background: transparent; color:var(--text);
+    }
+    .help{ font-size:13px; color:var(--muted) }
+    .error{ color:#ef4444; font-size:14px }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+
+    /* Motion respect */
+    @media (prefers-reduced-motion: reduce){
+      .btn, .nav a{ transition:none }
+    }
+
+    /* Print */
+    @media print{
+      .btn, nav, .pill{ display:none !important }
+      .card{ box-shadow:none; border-color:#e5e7eb }
+      body{ background:#fff; color:#000 }
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści głównej</a>
+
+  <header class="container nav" role="banner">
+    <div class="brand" aria-label="Marka">
+      <!-- Prosty, czysty znak w SVG z gradientem -->
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5b8cff"/><stop offset="0.55" stop-color="#7a5cff"/><stop offset="1" stop-color="#27e1bd"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#g)"/>
+        <path d="M9 18l3.2-8h3.7l3.1 8h-2.9l-.5-1.5h-3.2L11 18H9zm6-3.8l-.9-2.9-.9 2.9h1.8z" fill="white" opacity=".95"/>
+      </svg>
+      <span>Imię Nazwisko</span>
+    </div>
+    <nav aria-label="Główna nawigacja">
+      <a href="#projects">Projekty</a>
+      <a href="#services">Usługi</a>
+      <a href="#about">O mnie</a>
+      <a href="#contact" aria-current="page">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill" aria-hidden="true">Security-first • Cloud-ready • Performance</span>
+        <h1 class="title title-gradient">Buduję bezpieczne i skalowalne aplikacje, które dowożą mierzalne efekty.</h1>
+        <p class="subtitle">Specjalizacja: TypeScript/Node.js, Python, React, architektura systemów, CI/CD, chmura. Praktyki OWASP, SLO/SLI, automatyzacja i obserwowalność.</p>
+        <div class="kpi">
+          <div class="item"><strong>10+ lat</strong><br><span class="help">Doświadczenia komercyjnego</span></div>
+          <div class="item"><strong>99.95%+</strong><br><span class="help">SLA projektów</span></div>
+          <div class="item"><strong>DevSecOps</strong><br><span class="help">CSP • SAST • DAST • SBOM</span></div>
+        </div>
+        <p style="margin-top:16px">
+          <a class="btn" href="#contact" role="button">Umów konsultację</a>
+          <a class="btn alt" href="#projects" role="button">Zobacz projekty</a>
+        </p>
+      </div>
+      <aside class="card glass" aria-label="Wyróżniki" style="padding:20px">
+        <h2 style="margin-top:0">Dlaczego ja</h2>
+        <ul class="list" role="list">
+          <li>Architektura: Clean/CQRS/Hexagonal, event-driven, multi-tenant.</li>
+          <li>Bezpieczeństwo: modelowanie zagrożeń, zasada najmniejszych uprawnień, tajemnice w KMS.</li>
+          <li>Wydajność: budżety perf, cache, kolejki, profilowanie.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section card" aria-labelledby="services-title" style="padding:22px">
+      <h2 id="services-title" class="title-gradient">Usługi</h2>
+      <div class="two-col">
+        <div>
+          <h3>Architektura & Development</h3>
+          <p>Projektuję i implementuję rozwiązania od API po frontend. Kładę nacisk na testowalność, niezawodność i czytelność kodu.</p>
+          <div aria-label="Stack">
+            <span class="badge">TypeScript</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">Python</span>
+            <span class="badge">React</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">Docker/K8s</span>
+          </div>
+        </div>
+        <div>
+          <h3>Bezpieczeństwo & DevSecOps</h3>
+          <p>Integruję bezpieczeństwo w SDLC: CI/CD z SAST/DAST, SBOM, hardening chmury, polityki CSP, SSO/OIDC.</p>
+          <ul class="list" role="list">
+            <li>OWASP ASVS • Threat Modeling</li>
+            <li>Observability: logs/metrics/traces</li>
+            <li>Incident Response i post-mortems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="title-gradient">Wybrane projekty</h2>
+      <div class="grid grid-12">
+        <article class="card project" style="grid-column: span 6; padding:18px">
+          <h3>Platforma B2B w chmurze</h3>
+          <p>Mikroserwisy, SSO (OIDC), multi-tenant, autoskalowanie, IaC, 360° observability.</p>
+          <div>
+            <span class="badge">AWS</span><span class="badge">Terraform</span><span class="badge">OpenTelemetry</span>
+          </div>
+          <p style="margin-top:10px"><a href="https://github.com/twojprofil" target="_blank" rel="noopener noreferrer">Repo / Case Study</a></p>
+        </article>
+
+        <article class="card project" style="grid-column: span 6; padding:18px">
+          <h3>Portal klienta + API</h3>
+          <p>React + Node.js, RBAC, ochrona przed CSRF/XSS, CSP strict-mode, testy E2E.</p>
+          <div>
+            <span class="badge">React</span><span class="badge">Node.js</span><span class="badge">Playwright</span>
+          </div>
+          <p style="margin-top:10px"><a href="https://twojaprojektdomena.pl" target="_blank" rel="noopener noreferrer">Live Demo</a></p>
+        </article>
+
+        <article class="card project" style="grid-column: span 12; padding:18px">
+          <h3>ML-driven Analityka</h3>
+          <p>Pipelines danych, feature store, scoring w czasie rzeczywistym, dashboardy.</p>
+          <div>
+            <span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">Kafka</span><span class="badge">dbt</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section card" aria-labelledby="about-title" style="padding:22px">
+      <h2 id="about-title" class="title-gradient">O mnie</h2>
+      <p>Jestem senior software engineerem, który łączy architekturę z praktykami bezpieczeństwa i zdrowym pragmatyzmem. Lubię proste, zrozumiałe rozwiązania, które wygrywają w produkcji.</p>
+      <ul class="list" role="list">
+        <li>Kod: czysty, testowalny; code review i standardy lint/format.</li>
+        <li>Komunikacja: roadmapy, krótkie pętle feedbacku, transparentność.</li>
+        <li>Wartość: KPI/SLO, cele biznesowe > funkcje „dla funkcji”.</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section card" aria-labelledby="contact-title" style="padding:22px">
+      <h2 id="contact-title" class="title-gradient">Kontakt</h2>
+      <p class="help">Napisz kilka zdań o projekcie. Odpowiem w 24h. (Honeypot + walidacja minimalizują spam.)</p>
+
+      <form id="contactForm" method="post" action="https://formspree.io/f/yourFormId" novalidate>
+        <div class="sr-only">
+          <label for="website">Jeśli to widzisz, nie wypełniaj</label>
+          <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
+        </div>
+
+        <label for="name">Imię i nazwisko</label>
+        <input id="name" name="name" type="text" inputmode="text" autocomplete="name" required maxlength="80" aria-describedby="nameHelp">
+        <div id="nameHelp" class="help">Wymagane, min. 2 znaki.</div>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" aria-describedby="emailHelp">
+        <div id="emailHelp" class="help">Nigdy nie udostępnię Twojego adresu.</div>
+
+        <label for="message">Wiadomość</label>
+        <textarea id="message" name="message" rows="6" required maxlength="2000" aria-describedby="msgHelp"></textarea>
+        <div id="msgHelp" class="help">Opisz zakres, budżet i terminy.</div>
+
+        <div id="formError" class="error" role="alert" aria-live="polite" style="display:none;"></div>
+        <button class="btn" type="submit">Wyślij</button>
+      </form>
+    </section>
+
+    <footer class="container" role="contentinfo" style="color:var(--muted); font-size:14px; padding:26px 24px 42px">
+      © <span id="year"></span> Imię Nazwisko • <a href="#privacy">Polityka prywatności</a>
+    </footer>
+
+    <!-- Privacy blurb -->
+    <section id="privacy" class="container card" aria-labelledby="privacy-title" style="padding:22px">
+      <h2 id="privacy-title" class="title-gradient">Polityka prywatności (skrót)</h2>
+      <p>Ta strona nie używa trackerów ani cookies profilujących. Dane z formularza wykorzystuję wyłącznie do kontaktu zwrotnego w sprawie zapytania.</p>
+    </section>
+  </main>
+
+  <!-- JSON-LD (pomaga SEO) -->
+  <script nonce="p9X4K0" type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Imię Nazwisko",
+    "jobTitle":"Senior Software Engineer",
+    "url":"https://twojadomena.pl/",
+    "sameAs":[]
+  }
+  </script>
+
+  <!-- Minimalny JS z nonce zgodnym z CSP -->
+  <script nonce="p9X4K0">
+    (function(){
+      const yearEl = document.getElementById('year');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const form = document.getElementById('contactForm');
+      const errorBox = document.getElementById('formError');
+      const showErr = (m)=>{ errorBox.textContent = m; errorBox.style.display='block' };
+      const clearErr = ()=>{ errorBox.textContent=''; errorBox.style.display='none' };
+
+      if(form){
+        form.addEventListener('submit', function(e){
+          clearErr();
+          // honeypot
+          const trap = form.querySelector('#website');
+          if(trap && trap.value.trim()!==''){ e.preventDefault(); showErr('Wykryto nieprawidłowe wypełnienie pola.'); return }
+
+          const name = form.querySelector('#name').value.trim();
+          const email = form.querySelector('#email').value.trim();
+          const message = form.querySelector('#message').value.trim();
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          if(name.length<2){ e.preventDefault(); showErr('Podaj poprawne imię i nazwisko.'); return }
+          if(!emailOk){ e.preventDefault(); showErr('Podaj poprawny adres e-mail.'); return }
+          if(message.length<10){ e.preventDefault(); showErr('Wiadomość jest zbyt krótka (min. 10 znaków).'); return }
+        }, false);
+
+        // oznacz linki otwierane w nowej karcie
+        Array.from(document.querySelectorAll('a[target="_blank"]')).forEach(a=>{
+          if(!a.rel.includes('noopener')) a.rel += (a.rel?' ':'')+'noopener';
+          if(!a.rel.includes('noreferrer')) a.rel += ' noreferrer';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
